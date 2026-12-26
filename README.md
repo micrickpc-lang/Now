@@ -16,13 +16,13 @@ flutter run --dart-define=APP_ENV=development --dart-define=DEMO_MODE=true
 
 ## Сервер и клиенты
 
-| Компонент | Назначение |
-| --- | --- |
-| [Flutter](apps/mobile) | Чаты, встречи и карта на Android и iOS |
-| [NestJS](services/api) | REST API, WebSocket и доступ к данным |
+| Компонент                         | Назначение                                      |
+| --------------------------------- | ----------------------------------------------- |
+| [Flutter](apps/mobile)            | Чаты, встречи и карта на Android и iOS          |
+| [NestJS](services/api)            | REST API, WebSocket и доступ к данным           |
 | [Фоновые задачи](services/worker) | Уведомления и удаление данных по сроку хранения |
-| [Next.js](apps/admin) | Очередь жалоб и решения модераторов |
-| [Общие пакеты](packages) | Типы и контракты для сервисов и панели |
+| [Next.js](apps/admin)             | Очередь жалоб и решения модераторов             |
+| [Общие пакеты](packages)          | Типы и контракты для сервисов и панели          |
 
 Для серверной части нужны Node.js 24+, npm 11+ и Docker Compose v2. В [инструкции по запуску](docs/local-development.md) описаны миграции, тестовые данные, сетевые адреса и сборка мобильного приложения. После запуска проверьте [состояние сервиса](http://localhost:8080/health) и [документацию API](http://localhost:8080/docs).
 
