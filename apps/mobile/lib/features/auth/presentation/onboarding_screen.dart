@@ -41,7 +41,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.bolt_rounded, size: 42, color: AppColors.violet),
+          Icon(Icons.bolt_rounded, size: 42, color: AppColors.teal),
           SizedBox(height: 12),
           Text(
             'Seychas',
@@ -167,11 +167,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(
-                  Icons.bolt_rounded,
-                  size: 42,
-                  color: AppColors.violet,
-                ),
+                const Icon(Icons.bolt_rounded, size: 42, color: AppColors.teal),
                 const SizedBox(height: 20),
                 Text(
                   _codeSent ? 'Check your email' : 'Sign in to Seychas',

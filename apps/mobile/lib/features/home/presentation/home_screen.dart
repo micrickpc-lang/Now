@@ -58,7 +58,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               borderRadius: BorderRadius.circular(18),
               onTap: () => context.push('/profile'),
               child: const CircleAvatar(
-                backgroundColor: AppColors.violet,
+                backgroundColor: AppColors.teal,
                 child: Text(
                   'Я',
                   style: TextStyle(
@@ -102,14 +102,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       body: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(.1, -.2),
-            radius: 1.15,
-            colors: [
-              Theme.of(context).colorScheme.primary.withValues(alpha: .25),
-              Theme.of(context).scaffoldBackgroundColor,
-            ],
-          ),
+          color: Theme.of(context).scaffoldBackgroundColor,
         ),
         child: SafeArea(
           child: feed.when(
@@ -148,10 +141,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           label: const Text('Что ты хочешь сейчас?'),
           style: FilledButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: 24),
-            backgroundColor: AppColors.violet,
+            backgroundColor: AppColors.teal,
             foregroundColor: Colors.white,
-            elevation: 12,
-            shadowColor: AppColors.violet,
+            elevation: 0,
           ),
         ),
       ),
@@ -297,13 +289,7 @@ class _FriendOrb extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: active
-                      ? const LinearGradient(
-                          colors: [AppColors.violet, AppColors.coral],
-                        )
-                      : const LinearGradient(
-                          colors: [Color(0xFF353A50), Color(0xFF272B3D)],
-                        ),
+                  color: active ? AppColors.teal : const Color(0xFF283739),
                   border: Border.all(
                     color: active ? AppColors.mint : Colors.white12,
                     width: active ? 3 : 1,

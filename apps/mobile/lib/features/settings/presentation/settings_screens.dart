@@ -28,7 +28,7 @@ class ProfileScreen extends ConsumerWidget {
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: LinearGradient(
-                        colors: [AppColors.violet, AppColors.coral],
+                        colors: [AppColors.teal, AppColors.coral],
                       ),
                     ),
                     child: Text(

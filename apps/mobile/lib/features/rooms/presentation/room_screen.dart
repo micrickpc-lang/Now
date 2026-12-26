@@ -147,7 +147,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
               duration: AppDuration.normal,
               child: shares.isEmpty
                   ? Material(
-                      color: AppColors.violet.withValues(alpha: .12),
+                      color: AppColors.teal.withValues(alpha: .12),
                       child: ListTile(
                         leading: const Icon(Icons.location_on_outlined),
                         title: const Text('Место ещё не выбрано'),

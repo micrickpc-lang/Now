@@ -293,11 +293,11 @@ class _CategoryCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadii.md),
           color: selected
-              ? AppColors.violet.withValues(alpha: .25)
+              ? AppColors.teal.withValues(alpha: .25)
               : Theme.of(context).colorScheme.surface,
           border: Border.all(
             color: selected
-                ? AppColors.violet
+                ? AppColors.teal
                 : Theme.of(context).colorScheme.outlineVariant,
             width: selected ? 2 : 1,
           ),
