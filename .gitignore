@@ -24,3 +24,4 @@ infra/maps/data/*.pmtiles
 infra/maps/data/nominatim/
 infra/monitoring/data/
 tmp/
+*.tsbuildinfo
