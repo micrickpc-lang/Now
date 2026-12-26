@@ -10,11 +10,9 @@ export default async function Login({
     <main className="login-shell">
       <section className="login-card">
         <div className="brand-mark">С</div>
-        <p className="eyebrow">TRUST &amp; SAFETY</p>
-        <h1>Панель «Сейчас»</h1>
-        <p className="muted">
-          Доступ только для уполномоченной команды модерации.
-        </p>
+        <p className="eyebrow">СЕЙЧАС</p>
+        <h1>Вход в панель</h1>
+        <p className="muted">Для сотрудников службы модерации</p>
         {error && (
           <p className="error" role="alert">
             Неверная почта или пароль.
@@ -35,7 +33,7 @@ export default async function Login({
               required
             />
           </label>
-          <button type="submit">Войти безопасно</button>
+          <button type="submit">Войти</button>
         </form>
       </section>
     </main>

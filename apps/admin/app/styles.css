@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
-  --ink: #0d1020;
-  --surface: #171b31;
-  --surface-2: #202642;
+  --ink: #101617;
+  --surface: #192224;
+  --surface-2: #263234;
   --text: #f7f7fc;
-  --muted: #aeb3c7;
-  --violet: #8b7cff;
-  --mint: #6de6c3;
+  --muted: #b2c2c3;
+  --focus: #7bd4c3;
+  --mint: #83d6c1;
   --danger: #ff5570;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
@@ -17,9 +17,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  background:
-    radial-gradient(circle at 12% 4%, #2b265a 0, transparent 32rem),
-    radial-gradient(circle at 90% 20%, #1e4c50 0, transparent 28rem), var(--ink);
+  background: var(--ink);
 }
 button,
 input,
@@ -29,17 +27,17 @@ select {
 button {
   min-height: 44px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 0 20px;
   color: #101327;
-  background: linear-gradient(135deg, var(--mint), #b6ffe8);
+  background: var(--mint);
   font-weight: 750;
   cursor: pointer;
 }
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--violet);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .eyebrow {
@@ -62,25 +60,23 @@ time {
   width: min(430px, 100%);
   padding: 42px;
   border: 1px solid #ffffff22;
-  border-radius: 28px;
-  background: #171b31cc;
-  box-shadow: 0 32px 90px #0008;
-  backdrop-filter: blur(22px);
+  border-radius: 8px;
+  background: var(--surface);
 }
 .brand-mark {
-  width: 58px;
-  height: 58px;
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--violet), #ff7b86);
+  border-radius: 8px;
+  background: var(--mint);
   font-size: 1.8rem;
   font-weight: 900;
-  box-shadow: 0 14px 36px #8b7cff55;
 }
 h1 {
   margin: 0.2em 0;
-  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
   letter-spacing: -0.05em;
 }
 .form-stack {
@@ -100,17 +96,17 @@ select {
   width: 100%;
   min-height: 48px;
   border: 1px solid #ffffff20;
-  border-radius: 13px;
+  border-radius: 8px;
   padding: 0 14px;
   color: var(--text);
-  background: #0d102099;
+  background: #10161799;
 }
 .error {
   color: #ffd9df;
   background: #ff557022;
   border: 1px solid #ff557055;
   padding: 12px;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 .dashboard {
   width: min(1180px, 100%);
@@ -131,14 +127,17 @@ header {
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin: 34px 0;
+  gap: 1px;
+  background: #ffffff20;
+  border: 1px solid #ffffff20;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 26px 0;
 }
 .metrics article {
   padding: 20px 24px;
-  border: 1px solid #ffffff16;
-  border-radius: 20px;
-  background: #171b3199;
+  border: 0;
+  background: var(--surface);
 }
 .metrics span {
   color: var(--muted);
@@ -146,29 +145,32 @@ header {
 .metrics strong {
   display: block;
   margin-top: 8px;
-  font-size: 2.3rem;
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
 }
 .queue {
   display: grid;
   gap: 16px;
 }
 .report {
-  padding: 24px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  padding: 20px;
   border: 1px solid #ffffff18;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #202642dd, #15192edd);
-  box-shadow: 0 18px 50px #0004;
+  border-radius: 8px;
+  background: var(--surface);
 }
 .report-head {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .severity {
   padding: 6px 10px;
-  border-radius: 99px;
-  background: #8b7cff24;
-  color: #c8c0ff;
+  border-radius: 8px;
+  background: #7bd4c324;
+  color: #b1eee4;
   font-size: 0.78rem;
   font-weight: 800;
 }
@@ -200,15 +202,15 @@ dd {
 }
 .moderation-form {
   display: grid;
-  grid-template-columns: 190px 1fr auto;
+  grid-template-columns: 190px minmax(0, 1fr) auto;
   gap: 10px;
   margin-top: 20px;
 }
 .empty {
-  padding: 70px;
+  padding: 48px 16px;
   text-align: center;
   border: 1px dashed #ffffff2b;
-  border-radius: 24px;
+  border-radius: 8px;
   color: var(--muted);
 }
 .empty span {
@@ -217,13 +219,22 @@ dd {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: #6de6c322;
+  background: #83d6c122;
   color: var(--mint);
   font-size: 1.6rem;
 }
 @media (max-width: 720px) {
-  .metrics {
-    grid-template-columns: 1fr;
+  .metrics article {
+    padding: 14px 8px;
+  }
+  .metrics span {
+    font-size: 0.75rem;
+  }
+  .dashboard {
+    padding-inline: 14px;
+  }
+  header {
+    flex-wrap: wrap;
   }
   .moderation-form,
   dl {

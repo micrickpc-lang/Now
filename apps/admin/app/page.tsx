@@ -44,8 +44,8 @@ export default async function Dashboard() {
     <main className="dashboard">
       <header>
         <div>
-          <p className="eyebrow">СЕЙЧАС · TRUST &amp; SAFETY</p>
-          <h1>Очередь расследований</h1>
+          <p className="eyebrow">СЕЙЧАС / МОДЕРАЦИЯ</p>
+          <h1>Жалобы</h1>
         </div>
         <form action={logout}>
           <button className="ghost">Выйти</button>
