@@ -5,12 +5,16 @@ abstract final class SecureScreen {
   static Future<void> enable() async {
     try {
       await _channel.invokeMethod<void>('secureScreen', true);
-    } on MissingPluginException {}
+    } on MissingPluginException {
+      return;
+    }
   }
 
   static Future<void> disable() async {
     try {
       await _channel.invokeMethod<void>('secureScreen', false);
-    } on MissingPluginException {}
+    } on MissingPluginException {
+      return;
+    }
   }
 }
