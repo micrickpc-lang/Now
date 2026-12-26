@@ -147,8 +147,7 @@ class AuthRepository {
           '/auth/logout',
           data: {'refreshToken': refresh},
         );
-      } catch (_) {
-      }
+      } catch (_) {}
     }
     await _tokens.clear();
     await _cache.clearSensitive();

@@ -311,8 +311,7 @@ class ChatMessagesController extends AsyncNotifier<ChatTimeline> {
       if (newestIncoming == null) return;
       await repository.markRead(newestIncoming);
       ref.invalidate(chatsProvider);
-    } catch (_) {
-    }
+    } catch (_) {}
   }
 }
 

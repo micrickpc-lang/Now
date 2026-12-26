@@ -34,8 +34,7 @@ export class SmtpEmailProvider implements EmailProvider {
 
 @Injectable()
 export class DisabledEmailProvider implements EmailProvider {
-  async sendLoginCode(): Promise<void> {
-  }
+  async sendLoginCode(): Promise<void> {}
 }
 
 @Injectable()

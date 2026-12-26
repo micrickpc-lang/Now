@@ -6,7 +6,6 @@ abstract final class CacheFileProtection {
   static Future<void> excludeFromBackups(String databasePath) async {
     try {
       await _channel.invokeMethod<void>('excludeFromBackups', databasePath);
-    } on MissingPluginException {
-    }
+    } on MissingPluginException {}
   }
 }

@@ -36,6 +36,5 @@ export abstract class ValidatingPushProvider implements PushProvider {
 }
 
 export class DisabledPushProvider extends ValidatingPushProvider {
-  protected async deliver(): Promise<void> {
-  }
+  protected async deliver(): Promise<void> {}
 }
