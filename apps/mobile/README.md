@@ -1,17 +1,26 @@
-# seychas
+# Сейчас для Android и iOS
 
-A new Flutter project.
+Flutter-клиент для личных чатов, групп и временных комнат встреч. Все команды на этой странице выполняются в `apps/mobile`. Для воспроизведения сборки CI используйте Flutter 3.44.0.
 
-## Getting Started
+## Локальная демоверсия
 
-This project is a starting point for a Flutter application.
+```sh
+flutter pub get
+flutter run --dart-define=APP_ENV=development --dart-define=DEMO_MODE=true
+```
 
-A few resources to get you started if this is your first Flutter project:
+Введите код `123456`. Данные для демонстрации предоставляет [локальный обработчик запросов](lib/core/network/demo_api_interceptor.dart). История и черновики сохраняются на устройстве.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Подключение к серверу
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Запустите [сервисы разработки](../../docs/local-development.md) и отключите деморежим в клиенте. Для Android Emulator адрес компьютера — `10.0.2.2`, для iOS Simulator — `127.0.0.1`. На физическом устройстве задайте `API_BASE_URL` и `WS_BASE_URL` через `--dart-define`.
+
+## Проверки
+
+```sh
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
+```
+
+[Тесты](test) охватывают вход, переписку, локальное хранение и обработку событий. Перед обновлением эталонного изображения проверьте визуальные изменения в теме и общих компонентах.

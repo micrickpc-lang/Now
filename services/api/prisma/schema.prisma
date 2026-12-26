@@ -591,9 +591,6 @@ model LocationShare {
   @@map("location_shares")
 }
 
-// Global map sharing is deliberately separate from the ephemeral room share above.
-// Recipients are snapshotted when consent is granted, so re-friending never restores
-// a previously revoked share.
 model UserLocation {
   ownerId          String   @id @map("owner_id") @db.Uuid
   ciphertext       String
