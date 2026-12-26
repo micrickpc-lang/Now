@@ -1,94 +1,33 @@
 # Сейчас
 
-«Сейчас» — privacy-first мессенджер и приложение для координации встреч внутри взаимного круга друзей. Постоянные личные и закрытые групповые чаты отделены от временных комнат встреч. В продукте нет публичных групп, поиска незнакомцев и фонового отслеживания: сигнал живёт ограниченное время, а точная геопозиция доступна только подтверждённым участникам временной комнаты и удаляется по TTL.
+Мессенджер для встреч с друзьями. Личные и групповые чаты хранят переписку, а для конкретной встречи создаётся временная комната. Участники могут поделиться местоположением на ограниченное время.
 
-## Состав репозитория
+## Запуск без сервера
 
-- `apps/mobile` — Flutter-клиент для Android и iOS.
-- `apps/admin` — закрытая Next.js-панель модерации.
-- `services/api` — NestJS REST/WebSocket API.
-- `services/worker` — TTL, уведомления, удаление данных и фоновые задания.
-- `packages` — контракты, типы и дизайн-токены.
-- `infra` — Docker, reverse proxy, monitoring и self-hosted map stack.
-- `scripts` — development, maps и security automation.
-- `docs` — архитектура, безопасность, приватность и эксплуатация.
+Установите Flutter 3.44 или новее и подключите устройство или эмулятор. Из корня репозитория выполните
 
-## Быстрый запуск
-
-Требования: Node.js 24 LTS+, npm 11+, Flutter 3.44+, Docker Engine 27+ с Compose v2.
-
-```bash
-cp .env.example .env
-npm ci
-npm run db:generate
-docker compose up -d postgres redis minio
-docker compose run --rm migrate
-docker compose run --rm migrate npm run db:seed --workspace=@seychas/api
-docker compose up --build api worker admin nginx
-```
-
-API: `http://localhost:8080/api/v1`; Swagger: `http://localhost:8080/docs`; admin: `http://localhost:8080/admin`; health: `http://localhost:8080/health`.
-
-Development OTP — значение `DEV_OTP_CODE` из локального `.env`. Оно журналируется только при `NODE_ENV=development` и `ALLOW_DEV_OTP=true`. Эти переменные запрещены production-конфигурацией.
-
-### Mobile
-
-```bash
+```sh
 cd apps/mobile
 flutter pub get
-flutter run --dart-define=APP_ENV=development
-```
-
-Автономная демонстрация на телефоне без backend, Docker и WSL:
-
-```bash
 flutter run --dart-define=APP_ENV=development --dart-define=DEMO_MODE=true
 ```
 
-В этом режиме OTP `123456`, а список чатов, история сообщений, черновики и очередь отправки сохраняются локально и переживают перезапуск приложения. Выбранный Demo Mode также сохраняется на устройстве. Production-конфигурация отклоняет `DEMO_MODE` при запуске.
+Код входа в демоверсии — `123456`. Отправьте сообщение и перезапустите приложение, чтобы проверить локальное сохранение истории. Демо использует данные на устройстве. Для проверки доставки между устройствами нужен сервер.
 
-По умолчанию Android Emulator использует `10.0.2.2`, а iOS Simulator - `127.0.0.1`. Для физического Android или iPhone используй LAN-адрес компьютера с API: телефон и компьютер должны быть в одной доверенной Wi-Fi-сети. Локальный HTTP разрешён только в debug-сборках; release требует HTTPS.
+## Сервер и клиенты
 
-```powershell
-flutter run --dart-define=APP_ENV=development --dart-define=API_BASE_URL=http://192.168.1.10:3000/api/v1 --dart-define=WS_BASE_URL=http://192.168.1.10:3000
-```
+| Компонент | Назначение |
+| --- | --- |
+| [Flutter](apps/mobile) | Чаты, встречи и карта на Android и iOS |
+| [NestJS](services/api) | REST API, WebSocket и доступ к данным |
+| [Фоновые задачи](services/worker) | Уведомления и удаление данных по сроку хранения |
+| [Next.js](apps/admin) | Очередь жалоб и решения модераторов |
+| [Общие пакеты](packages) | Типы и контракты для сервисов и панели |
 
-Замени `192.168.1.10` на IPv4-адрес компьютера. Не публикуй development API в интернет; для внешней сети нужен HTTPS reverse proxy и production-настройки безопасности.
-
-Android release:
-
-```bash
-flutter build appbundle --release --obfuscate --split-debug-info=build/symbols --dart-define=APP_ENV=production --dart-define=API_BASE_URL=https://api.example.invalid/api/v1 --dart-define=WS_BASE_URL=https://api.example.invalid
-```
-
-iOS release (только macOS с Xcode):
-
-```bash
-flutter build ipa --release --obfuscate --split-debug-info=build/symbols --dart-define=APP_ENV=production --dart-define=API_BASE_URL=https://api.example.invalid/api/v1 --dart-define=WS_BASE_URL=https://api.example.invalid
-```
-
-### Карты
-
-Пилотный регион по умолчанию — Монако (малый reproducible extract, не production dataset):
-
-```bash
-npm run maps:download --if-present
-powershell -File scripts/maps/build-tiles.ps1
-powershell -File scripts/maps/start-map-stack.ps1
-node scripts/maps/validate-map-style.mjs
-```
-
-Подробности и Linux-команды находятся в [docs/map-infrastructure.md](docs/map-infrastructure.md).
+Для серверной части нужны Node.js 24+, npm 11+ и Docker Compose v2. В [инструкции по запуску](docs/local-development.md) описаны миграции, тестовые данные, сетевые адреса и сборка мобильного приложения. После запуска проверьте [состояние сервиса](http://localhost:8080/health) и [документацию API](http://localhost:8080/docs).
 
 ## Проверки
 
-```bash
-npm run verify
-docker compose --profile test run --rm api-integration-tests
-```
+В корне проекта после установки зависимостей выполните `npm run verify`. Для интеграционных тестов с PostgreSQL и PostGIS используйте `docker compose --profile test run --rm api-integration-tests`.
 
-Docker-интеграционные тесты используют настоящий PostgreSQL/PostGIS. Mobile golden-файлы создаются и проверяются Flutter-командами из `apps/mobile`.
-
-## Production
-
-`.env.example` содержит только локальные заглушки. Production требует secret manager, реальный SMS/Push provider, собственные домены и TLS, юридически утверждённые документы, загруженный OSM extract выбранного региона и ключи подписи магазинов. См. [docs/deployment.md](docs/deployment.md) и [docs/legal-open-questions.md](docs/legal-open-questions.md).
+Перед развёртыванием проверьте [конфигурацию инфраструктуры](docs/deployment.md), [источники карт](docs/map-infrastructure.md) и [открытые вопросы](docs/legal-open-questions.md). Для рабочего окружения нужны отдельные секреты и провайдеры уведомлений.
