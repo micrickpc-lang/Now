@@ -7,7 +7,6 @@ abstract final class CacheFileProtection {
     try {
       await _channel.invokeMethod<void>('excludeFromBackups', databasePath);
     } on MissingPluginException {
-      // Android backups are disabled in the manifest.
     }
   }
 }

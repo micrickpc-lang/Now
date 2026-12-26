@@ -6,7 +6,6 @@ abstract final class SecureScreen {
     try {
       await _channel.invokeMethod<void>('secureScreen', true);
     } on MissingPluginException {
-      /* Platform has no screenshot control. */
     }
   }
 
@@ -14,7 +13,6 @@ abstract final class SecureScreen {
     try {
       await _channel.invokeMethod<void>('secureScreen', false);
     } on MissingPluginException {
-      /* Platform has no screenshot control. */
     }
   }
 }

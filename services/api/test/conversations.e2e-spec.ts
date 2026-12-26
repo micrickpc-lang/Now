@@ -39,8 +39,6 @@ describe("persistent conversation authorization and delivery", () => {
         transform: true,
       }),
     );
-    // Bind once before issuing concurrent Supertest requests. Otherwise each
-    // request may own and close the same ephemeral server independently.
     await app.listen(0, "127.0.0.1");
     prisma = app.get(PrismaService);
     [a, b, c, d] = await Promise.all([
@@ -202,7 +200,6 @@ describe("persistent conversation authorization and delivery", () => {
       .expect(200);
     expect(archived.body.isArchived).toBe(true);
 
-    // Limited mode must not weaken the mutual-friend requirement.
     await prisma.user.update({
       where: { id: a.user.id },
       data: { limitedMode: true },

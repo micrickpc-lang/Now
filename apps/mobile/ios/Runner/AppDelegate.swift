@@ -34,8 +34,6 @@ import UIKit
     )
     privacyChannel.setMethodCallHandler { call, result in
       if call.method == "secureScreen" {
-        // iOS does not expose an equivalent of Android FLAG_SECURE. Sensitive
-        // screens are protected from app-switcher snapshots by the lifecycle shield.
         result(nil)
       } else {
         result(FlutterMethodNotImplemented)

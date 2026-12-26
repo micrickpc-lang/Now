@@ -35,7 +35,6 @@ export class SmtpEmailProvider implements EmailProvider {
 @Injectable()
 export class DisabledEmailProvider implements EmailProvider {
   async sendLoginCode(): Promise<void> {
-    // Explicitly limited to non-production test environments by configuration.
   }
 }
 

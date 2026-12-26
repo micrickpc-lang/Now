@@ -148,7 +148,6 @@ class AuthRepository {
           data: {'refreshToken': refresh},
         );
       } catch (_) {
-        // Local logout still proceeds when the network is unavailable.
       }
     }
     await _tokens.clear();

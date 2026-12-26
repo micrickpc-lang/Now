@@ -1,4 +1,3 @@
--- Local-development roles. Production credentials come from a secret manager.
 CREATE EXTENSION IF NOT EXISTS postgis;
 DO $$ BEGIN
   IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'seychas_migrator') THEN

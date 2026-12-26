@@ -63,8 +63,6 @@ class LocalCache {
     try {
       await _migrateLegacyPayloads();
     } catch (_) {
-      // A replaced or corrupted Keychain/Keystore entry cannot decrypt cache.
-      // Delete only local replicas and continue with a new, empty cache.
       await _clearSensitiveRows();
     }
   }

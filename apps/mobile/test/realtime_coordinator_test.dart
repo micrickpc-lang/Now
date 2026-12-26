@@ -220,8 +220,6 @@ void main() {
       expect(refreshCalls, 1);
       expect((sockets[1].options['auth'] as Map)['token'], 'fresh-access');
 
-      // A fresh token rejected before a successful connection must not cause an
-      // unbounded refresh loop.
       sockets[1].fire('auth.error', {'code': 'unauthorized'});
       await Future<void>.delayed(const Duration(milliseconds: 20));
       expect(refreshCalls, 1);

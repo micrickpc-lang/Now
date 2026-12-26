@@ -37,6 +37,5 @@ export abstract class ValidatingPushProvider implements PushProvider {
 
 export class DisabledPushProvider extends ValidatingPushProvider {
   protected async deliver(): Promise<void> {
-    // Deliberately no-op until a production provider is configured by dependency injection.
   }
 }

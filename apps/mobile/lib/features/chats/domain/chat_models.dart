@@ -174,7 +174,6 @@ class ChatMessage {
     if (readByAnotherMember) {
       return copyWith(deliveryStatus: MessageDeliveryStatus.read);
     }
-    // Old cache rows may have inferred READ from the sender's own receipt.
     if (deliveryStatus == MessageDeliveryStatus.read) {
       return copyWith(deliveryStatus: MessageDeliveryStatus.sent);
     }

@@ -354,9 +354,6 @@ class RealtimeCoordinator with WidgetsBindingObserver {
     _lastSequences.clear();
     _reconnectAttempts = 0;
     _authenticationRecoveryAttempted = false;
-    // Logout calls stop() before clearing tokens. Waiting for the single
-    // in-flight refresh prevents that refresh from writing a new session after
-    // the local logout has already completed.
     await authenticationRecovery;
     await _client.disconnect();
   }
@@ -403,8 +400,6 @@ class RealtimeCoordinator with WidgetsBindingObserver {
 
   @visibleForTesting
   void beginConnectionGeneration() {
-    // The API sequence is process-local. A reconnect can land on a restarted
-    // process whose first valid event has a lower sequence than the old one.
     _lastSequences.clear();
   }
 

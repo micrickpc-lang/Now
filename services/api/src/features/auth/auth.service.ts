@@ -59,7 +59,6 @@ export class AuthService {
     private readonly audit: AuditService,
   ) {}
 
-  // Legacy SMS is deliberately available only to isolated compatibility tests.
   async requestOtp(rawPhone: string, ip: string) {
     this.assertLegacySmsTestMode();
     const phone = this.normalizePhone(rawPhone);
@@ -396,8 +395,6 @@ export class AuthService {
     });
     if (tracked) return this.rotateTrackedRefresh(tracked.id, hash, ip);
 
-    // Existing sessions from before this migration rotate once into the tracked
-    // model. They remain usable, while every subsequent token gains reuse detection.
     const legacy = await this.prisma.authSession.findFirst({
       where: {
         refreshTokenHash: hash,

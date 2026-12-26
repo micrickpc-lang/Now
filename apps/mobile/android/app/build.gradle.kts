@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -24,8 +23,6 @@ android {
 
     buildTypes {
         release {
-            // Release stays unsigned locally. CI injects a keystore from its secret store;
-            // debug credentials are intentionally never accepted for production artifacts.
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

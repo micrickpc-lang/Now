@@ -125,7 +125,6 @@ export interface Message {
   reactions: MessageReaction[];
   attachments: MessageAttachment[];
   readReceipts: MessageReadReceipt[];
-  /** Present for the sender; omitted from recipient views. */
   deliveryStatus?: MessageDeliveryStatus;
 }
 
@@ -142,7 +141,6 @@ export interface ConversationSummary {
   members: ConversationMember[];
   lastMessage: Message | null;
   unreadCount: number;
-  /** Optional presentation state currently supplied by the mobile cache. */
   isPinned?: boolean;
   isArchived?: boolean;
   isTyping?: boolean;
@@ -297,7 +295,6 @@ export interface RealtimeEventPayloadMap {
 export type RealtimeEnvelopeFor<TName extends RealtimeEventName> =
   RealtimeEnvelope<RealtimeEventPayloadMap[TName]>;
 
-/** The flattened form used by the mobile realtime coordinator. */
 export type MessengerRealtimeEvent = {
   [TName in RealtimeEventName]: RealtimeEnvelopeFor<TName> & {
     type: TName;

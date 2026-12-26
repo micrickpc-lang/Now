@@ -58,9 +58,6 @@ class ChatsRepository {
       } while (cursor != null);
 
       final items = conversations.values.toList();
-      // Retention is intentionally deferred until every cursor page has been
-      // fetched. A failed or malformed later page must never delete cached
-      // messages, drafts, or pending outbox entries for an unseen chat.
       await _cache.retainConversations(items.map((item) => item.id).toSet());
       for (final conversation in items) {
         await _saveConversation(conversation);

@@ -312,7 +312,6 @@ class ChatMessagesController extends AsyncNotifier<ChatTimeline> {
       await repository.markRead(newestIncoming);
       ref.invalidate(chatsProvider);
     } catch (_) {
-      // Read receipts are safe to retry when the next realtime/page refresh runs.
     }
   }
 }

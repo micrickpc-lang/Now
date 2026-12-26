@@ -116,9 +116,6 @@ export class RealtimeGateway
   ) {}
 
   async handleConnection(socket: AuthenticatedSocket) {
-    // Socket.IO does not await this async hook before it can dispatch incoming
-    // events. Every message handler therefore treats the socket as untrusted
-    // until the server-side session check has completed.
     socket.data.authenticated = false;
     try {
       const raw: unknown = (

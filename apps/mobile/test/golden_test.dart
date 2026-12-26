@@ -40,9 +40,6 @@ void main() {
       );
       await tester.binding.setSurfaceSize(null);
     },
-    // Font rasterization differs between the Windows development host and
-    // GitHub's Linux runner. The semantic/widget coverage remains active on
-    // Linux; the pixel baseline is verified on the development platforms.
     skip: Platform.isLinux,
   );
 }

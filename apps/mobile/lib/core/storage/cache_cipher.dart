@@ -41,7 +41,6 @@ class SecureCacheCipher implements CacheCipher {
   @override
   Future<String> decrypt(String value) async {
     if (!value.startsWith(_prefix)) {
-      // Legacy plaintext is migrated after it is successfully read.
       return value;
     }
     final parts = value.substring(_prefix.length).split(':');

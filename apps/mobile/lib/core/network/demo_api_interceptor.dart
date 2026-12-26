@@ -1,7 +1,5 @@
 import 'package:dio/dio.dart';
 
-/// A deterministic, in-memory API used only by explicitly enabled dev builds.
-/// It never runs in production because AppConfig rejects that combination.
 class DemoApiInterceptor extends Interceptor {
   DemoApiInterceptor() {
     final now = DateTime.now().toUtc();
@@ -222,7 +220,6 @@ class DemoApiInterceptor extends Interceptor {
       ]);
     }
 
-    // Mutations not carrying useful response data are acknowledged locally.
     if (method == 'POST' || method == 'PATCH' || method == 'DELETE') {
       return _resolve(handler, options, {'success': true});
     }
